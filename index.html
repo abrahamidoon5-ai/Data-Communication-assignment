@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Communication Assignment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #764ba2;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 6rem 2rem 2rem;
+        }
+
+        /* Hero / Bio Section */
+        .hero {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .id-number {
+            color: #764ba2;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero .bio {
+            max-width: 600px;
+            margin: 0 auto;
+            color: #555;
+        }
+
+        /* Section Styling */
+        section {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        section h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #764ba2;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Telegraph Diagram */
+        .diagram-container {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .diagram-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .diagram-caption {
+            margin-top: 1rem;
+            font-style: italic;
+            color: #666;
+        }
+
+        /* Video Container */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Links Styling */
+        .link-box {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .link-box a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .link-box a:hover {
+            text-decoration: underline;
+        }
+
+        /* Grid for topics */
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .topic-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .topic-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Inspiration Section */
+        .inspiration {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .inspiration h2 {
+            color: white;
+            border-bottom-color: white;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: white;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+            .container {
+                padding: 5rem 1rem 1rem;
+            }
+            section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar (3+ Menus) -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#topics">Topics</a></li>
+            <li><a href="#telegraph">Telegraph</a></li>
+            <li><a href="#video">Video</a></li>
+            <li><a href="#resources">Resources</a></li>
+            <li><a href="#inspiration">Inspiration</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <!-- SECTION 1: Home / Bio -->
+        <section id="home" class="hero">
+            <!-- Replace with your actual photo -->
+            <img src="myphoto.jpg" 
+                 alt="Your photo" class="profile-img">
+            <h1>ABRAHAM IDOOM</h1>
+            <p class="id-number">Student ID: PUIT24210185</p>
+            <p class="bio">
+                I'm Abraham Idoom, a passionate student studying Data Communication and Computer Networks. 
+                I love understanding how information travels across the world through cables, 
+                satellites, and wireless signals. This page summarizes everything I've learned 
+                in my data communication course, from the basics of signals to modern networking protocols.
+            </p>
+        </section>
+
+        <!-- SECTION 2: Data Communication Topics -->
+        <section id="topics">
+            <h2>📚 Data Communication Topics</h2>
+            <p>Data communication is the process of transferring data from one place to another using electronic systems. Here are the key concepts I've studied:</p>
+            
+            <div class="topic-grid">
+                <div class="topic-card">
+                    <h3>5 Components</h3>
+                    <p>Message, Sender, Receiver, Transmission Medium, and Protocol</p>
+                </div>
+                <div class="topic-card">
+                    <h3>Transmission Modes</h3>
+                    <p>Simplex, Half-Duplex, and Full-Duplex communication</p>
+                </div>
+                <div class="topic-card">
+                    <h3>Network Types</h3>
+                    <p>PAN, LAN, MAN, WAN - from personal to worldwide networks</p>
+                </div>
+                <div class="topic-card">
+                    <h3>OSI Model</h3>
+                    <p>7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application</p>
+                </div>
+                <div class="topic-card">
+                    <h3>Transmission Media</h3>
+                    <p>Twisted pair, coaxial cable, fiber optics, and wireless</p>
+                </div>
+                <div class="topic-card">
+                    <h3>TCP/IP Model</h3>
+                    <p>Application, Transport, Internet, and Network Access layers</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Telegraph Diagram -->
+        <section id="telegraph">
+            <h2>📡 The Telegraph - Early Data Communication</h2>
+            <p>The telegraph was one of the earliest forms of electrical data communication. Samuel Morse invented the telegraph system in the 1830s, which used Morse code to send messages over long distances through electrical signals.</p>
+            
+            <div class="diagram-container">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.historictrains.org/4413081d5c7ecbc22d30465c39672f1c210dc06a.jpg" 
+                     alt="Morse Telegraph Apparatus Diagram">
+                <p class="diagram-caption">
+                    Figure: Morse Telegraph Apparatus showing the Key, Relay, Indicator, and Battery connections. 
+                    This diagram illustrates how early electrical communication worked - pressing the key would complete 
+                    an electrical circuit, sending signals through the line to the receiver.
+                </p>
+            </div>
+            
+            <p>The telegraph system had five key components that mirror modern data communication:</p>
+            <ul style="margin-left: 2rem; margin-top: 1rem;">
+                <li><strong>Message:</strong> The Morse code signals (dots and dashes)</li>
+                <li><strong>Sender:</strong> The telegraph key operated by the sender</li>
+                <li><strong>Receiver:</strong> The sounder or register at the destination</li>
+                <li><strong>Medium:</strong> The telegraph wire connecting both stations</li>
+                <li><strong>Protocol:</strong> Morse code rules for encoding messages</li>
+            </ul>
+        </section>
+
+        <!-- SECTION 4: Video Learning -->
+        <section id="video">
+            <h2>🎥 Video: Introduction to Data Communication</h2>
+            <p>Watch this beginner-friendly video that explains the fundamentals of data communication:</p>
+            
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/1k95Y41VY48" 
+                        title="Introduction to Data Communication" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+            
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                This video covers: The 5 Components of Data Communication, Data Flow (Simplex/Half-Duplex/Full-Duplex), 
+                Network Types (LAN/WAN/MAN/PAN), Analog vs Digital signals, and Network Topologies.
+            </p>
+        </section>
+
+        <!-- SECTION 5: Resources & Links -->
+        <section id="resources">
+            <h2>🔗 Resources & Assignment Links</h2>
+            
+            <div class="link-box">
+                <strong>Link 1 - Assignment Document:</strong><br>
+                <a href="https://docs.google.com/document/d/example" target="_blank" rel="noopener noreferrer">
+                    📄 View My Assignment (Opens in New Tab)
+                </a>
+            </div>
+            
+            <div class="link-box">
+                <strong>Link 2 - Turnitin Submission:</strong><br>
+                <a href="https://www.turnitin.com" target="_blank" rel="noopener noreferrer">
+                    📝 Turnitin Assignment Copy (Opens in New Tab)
+                </a>
+            </div>
+            
+            <div class="link-box">
+                <strong>Link 3 - GitHub Repository:</strong><br>
+                <a href="https://github.com/yourusername/data-communication-assignment" target="_blank" rel="noopener noreferrer">
+                    💻 GitHub Repo: Data Communication Assignment (Opens in New Tab)
+                </a>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                    <em>Remember to commit your work to GitHub and name the repository "Data Communication assignment"</em>
+                </p>
+            </div>
+            
+            <div class="link-box">
+                <strong>Additional Resource:</strong><br>
+                <a href="https://www.freecodecamp.org/news/the-data-communication-and-networking-handbook/" target="_blank" rel="noopener noreferrer">
+                    📖 FreeCodeCamp Data Communication Handbook (Opens in New Tab)
+                </a>
+            </div>
+        </section>
+
+        <!-- SECTION 6: What Inspires Me -->
+        <section id="inspiration" class="inspiration">
+            <h2>✨ What Inspires Me</h2>
+            <p>
+                What truly inspires me about data communication is how invisible technology connects billions of people 
+                across the planet every second. When I send a message to a friend on another continent, that data travels 
+                through fiber optic cables under the ocean, bounces off satellites in space, and reaches them in milliseconds.
+            </p>
+            <p style="margin-top: 1rem;">
+                The pioneers like Samuel Morse, who created the telegraph, laid the foundation for our modern internet. 
+                Their curiosity and innovation remind me that every complex system starts with simple principles. 
+                This field inspires me because it's the backbone of human connection in the digital age - from emergency 
+                communications to video calls with family, from online education to global business.
+            </p>
+            <p style="margin-top: 1rem;">
+                I aspire to become a network engineer who helps build faster, more secure, and more accessible communication 
+                systems for everyone. The fact that data communication combines physics, mathematics, and computer science 
+                makes it endlessly fascinating to me.
+            </p>
+        </section>
+
+    </div>
+
+    <footer>
+        <p> Data Communication Assignment | Built with HTML & CSS</p>
+    </footer>
+
+</body>
+</html>
